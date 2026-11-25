@@ -1,0 +1,107 @@
+
+* {
+  font-family: "Iosevka Nerd Font";
+  font-size: 15px;
+}
+
+window#waybar {
+  background-color: #191724;
+  color: #e0def4;
+}
+
+window#waybar.hidden {
+  opacity: 1;
+}
+
+window#waybar.empty {
+  background-color: transparent;
+}
+
+window#waybar.solo {
+  background-color: #26233a;
+}
+
+button {
+  box-shadow: inset 0 -3px #26233a;
+  border: none;
+  border-radius: 0;
+}
+
+#workspaces button {
+  padding: 0px 1px;
+  background-color: transparent;
+  color: #908caa;
+}
+
+#workspaces button.focused {
+  background-color: #1f1d2e;
+  color: #e0def4;
+  box-shadow: inset 0 -3px #c4a7e7;
+}
+
+#workspaces button.urgent {
+  background-color: #eb6f92;
+  color: #191724;
+}
+
+#mode {
+  background-color: #1f1d2e;
+  color: #ebbcba;
+  border-bottom: 3px solid #c4a7e7;
+}
+
+label:focus {
+  background-color: #26233a;
+}
+
+#pulseaudio {
+  background-color: #1f1d2e;
+  color: #9ccfd8;
+  padding-right: 6px;
+}
+
+#pulseaudio.muted {
+  background-color: #eb6f92;
+  color: #191724;
+  padding-right: 6px;
+}
+
+#tray {
+  background-color: #1f1d2e;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+  background-color: #eb6f92;
+}
+
+#custom-notification {
+    color: #c4a7e7;
+    padding: 0 10px;
+}
+
+#custom-notification.dnd {
+    color: #eb6f92;
+}
+
+#custom-media-prev,
+#custom-media-next {
+    color: #c4a7e7;
+    padding: 0 6px;
+}
+
+#custom-media {
+    color: #e0def4;
+    padding: 0 10px;
+    margin: 0 4px;
+}
+
+#custom-media:hover,
+#custom-media-prev:hover,
+#custom-media-next:hover {
+    color: #ebbcba;
+}

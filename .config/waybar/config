@@ -1,0 +1,98 @@
+{
+  "layer": "top", 
+  "position": "top", 
+  "height": 25, 
+  "width": 1920, 
+ "spacing": 10, 
+
+ "modules-left": ["hyprland/workspaces"],
+ "modules-center": ["clock"],
+ "modules-right": [
+    "custom/media-prev",
+    "custom/media",
+    "custom/media-next",
+    "custom/notification",
+    "tray",
+    "pulseaudio"
+ ],
+
+"wlr/workspaces": {
+      "disable-scroll": true,
+      "all-outputs": true,
+      "format": "{icon}",
+      "format-icons": {
+         "urgent": "",
+         "focused": "",
+         "default": ""
+      }
+  },
+
+"tray": {
+    "icon-size": 18,
+    "spacing": 10
+},
+
+ "pulseaudio": {
+     "format": "{volume}% {icon} {format_source}",
+     "format-bluetooth": "{volume}% {icon}  {format_source}",
+     "format-bluetooth-muted": " {icon}  {format_source}",
+     "format-muted": " {format_source}",
+     "format-source": "{volume}%",
+     "format-source-muted": "",
+     "spacing": 10,
+     "format-icons": {
+         "headphone": "",
+         "hands-free": "",
+         "headset": "",
+         "phone": "",
+         "portable": "",
+         "car": "",
+         "default": ["", "", ""]
+     },
+     "on-click": "pavucontrol"
+ },
+
+"custom/notification": {
+    "format": "{}",
+    "return-type": "json",
+    "exec-if": "which makoctl",
+    "exec": "~/.config/waybar/scripts/notification.sh",
+    "interval": 2,
+    "on-click": "makoctl mode -t do-not-disturb",
+    "on-click-right": "makoctl dismiss --all",
+    "tooltip": false
+},
+    
+
+"custom/media-prev": {
+    "format": "",
+    "tooltip": false,
+    "exec-if": "which playerctl",
+    "on-click": "~/.config/waybar/scripts/media.sh prev"
+},
+
+"custom/media": {
+    "format": "{}",
+    "tooltip": true,
+    "exec-if": "which playerctl",
+    "exec": "~/.config/waybar/scripts/media.sh status",
+    "interval": 1,
+    "max-length": 45,
+    "on-click": "~/.config/waybar/scripts/media.sh toggle",
+    "escape": true
+},
+
+"custom/media-next": {
+    "format": "",
+    "tooltip": false,
+    "exec-if": "which playerctl",
+    "on-click": "~/.config/waybar/scripts/media.sh next"
+},
+
+
+"clock": {
+      "format": "{:%I:%M %p}",
+      "tooltip-format": "{:%A, %B %d}",
+      "timezone": "America/Argentina/Buenos_Aires"
+    }
+  }
