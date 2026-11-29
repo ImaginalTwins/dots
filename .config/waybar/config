@@ -1,58 +1,58 @@
 {
-  "layer": "top", 
-  "position": "top", 
-  "height": 25, 
-  "width": 1920, 
- "spacing": 10, 
+  "layer": "top",
+  "position": "top",
+  "height": 25,
+  "spacing": 0,
 
- "modules-left": ["hyprland/workspaces"],
- "modules-center": ["clock"],
- "modules-right": [
+  "modules-left": [
+    "dwl/tags"
+  ],
+
+  "modules-center": [
+    "clock"
+  ],
+
+  "modules-right": [
     "custom/media-prev",
     "custom/media",
     "custom/media-next",
     "custom/notification",
     "tray",
     "pulseaudio"
- ],
+  ],
 
-"wlr/workspaces": {
-      "disable-scroll": true,
-      "all-outputs": true,
-      "format": "{icon}",
-      "format-icons": {
-         "urgent": "",
-         "focused": "",
-         "default": ""
-      }
+  "hyprland/workspaces": {
+    "disable-scroll": true,
+    "all-outputs": true,
+    "format": "{name}"
   },
 
-"tray": {
-    "icon-size": 18,
-    "spacing": 10
-},
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8
+  },
 
- "pulseaudio": {
-     "format": "{volume}% {icon} {format_source}",
-     "format-bluetooth": "{volume}% {icon}  {format_source}",
-     "format-bluetooth-muted": " {icon}  {format_source}",
-     "format-muted": " {format_source}",
-     "format-source": "{volume}%",
-     "format-source-muted": "",
-     "spacing": 10,
-     "format-icons": {
-         "headphone": "",
-         "hands-free": "",
-         "headset": "",
-         "phone": "",
-         "portable": "",
-         "car": "",
-         "default": ["", "", ""]
-     },
-     "on-click": "pavucontrol"
- },
+  "pulseaudio": {
+    "format": "{volume}% {icon} {format_source}",
+    "format-bluetooth": "{volume}% {icon}  {format_source}",
+    "format-bluetooth-muted": " {icon}  {format_source}",
+    "format-muted": " {format_source}",
+    "format-source": "{volume}%",
+    "format-source-muted": "",
+    "spacing": 10,
+    "format-icons": {
+      "headphone": "",
+      "hands-free": "",
+      "headset": "",
+      "phone": "",
+      "portable": "",
+      "car": "",
+      "default": ["", "", ""]
+    },
+    "on-click": "pavucontrol"
+  },
 
-"custom/notification": {
+  "custom/notification": {
     "format": "{}",
     "return-type": "json",
     "exec-if": "which makoctl",
@@ -61,17 +61,16 @@
     "on-click": "makoctl mode -t do-not-disturb",
     "on-click-right": "makoctl dismiss --all",
     "tooltip": false
-},
-    
+  },
 
-"custom/media-prev": {
+  "custom/media-prev": {
     "format": "",
     "tooltip": false,
     "exec-if": "which playerctl",
     "on-click": "~/.config/waybar/scripts/media.sh prev"
-},
+  },
 
-"custom/media": {
+  "custom/media": {
     "format": "{}",
     "tooltip": true,
     "exec-if": "which playerctl",
@@ -80,19 +79,19 @@
     "max-length": 45,
     "on-click": "~/.config/waybar/scripts/media.sh toggle",
     "escape": true
-},
+  },
 
-"custom/media-next": {
+  "custom/media-next": {
     "format": "",
     "tooltip": false,
     "exec-if": "which playerctl",
     "on-click": "~/.config/waybar/scripts/media.sh next"
-},
+  },
 
-
-"clock": {
-      "format": "{:%I:%M %p}",
-      "tooltip-format": "{:%A, %B %d}",
-      "timezone": "America/Argentina/Buenos_Aires"
-    }
+  "clock": {
+    "format": "{:%I:%M %p}",
+    "tooltip-format": "{:%A, %B %d}",
+    "timezone": "America/Argentina/Buenos_Aires"
   }
+}
+

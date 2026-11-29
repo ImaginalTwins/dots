@@ -1,107 +1,193 @@
+@define-color base     #191724;
+@define-color surface  #1f1d2e;
+@define-color overlay  #26233a;
+@define-color muted    #6e6a86;
+@define-color subtle   #908caa;
+@define-color text     #e0def4;
+@define-color love     #eb6f92;
+@define-color gold     #f6c177;
+@define-color rose     #ebbcba;
+@define-color pine     #31748f;
+@define-color foam     #9ccfd8;
+@define-color iris     #c4a7e7;
 
 * {
-  font-family: "Iosevka Nerd Font";
+  font-family: "Iosevka Nerd Font", "Iosevka NF", monospace;
   font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  box-shadow: none;
 }
 
 window#waybar {
-  background-color: #191724;
-  color: #e0def4;
-}
-
-window#waybar.hidden {
-  opacity: 1;
-}
-
-window#waybar.empty {
   background-color: transparent;
+  color: @text;
 }
 
-window#waybar.solo {
-  background-color: #26233a;
+window#waybar.hidden { opacity: 1; }
+
+tooltip {
+  background-color: @surface;
+  border: 1px solid @overlay;
+}
+tooltip label { color: @text; }
+
+#workspaces,
+#mode,
+#clock,
+#cpu,
+#memory,
+#custom-media-prev,
+#custom-media,
+#custom-media-next,
+#custom-notification,
+#tray,
+#pulseaudio {
+  background-color: alpha(@surface, 0.94);
+  margin: 0;
 }
 
-button {
-  box-shadow: inset 0 -3px #26233a;
-  border: none;
-  border-radius: 0;
+#workspaces {
+  margin: 0;
+  padding: 0 4px 0 0;
 }
 
 #workspaces button {
-  padding: 0px 1px;
+  padding: 0 8px;
+  margin: 0;
+  border-radius: 0;
   background-color: transparent;
-  color: #908caa;
+  color: @muted;
+  transition: none;
 }
 
-#workspaces button.focused {
-  background-color: #1f1d2e;
-  color: #e0def4;
-  box-shadow: inset 0 -3px #c4a7e7;
+#workspaces button.focused,
+#workspaces button.active {
+  color: @iris;
+  background-color: @overlay;
 }
 
 #workspaces button.urgent {
-  background-color: #eb6f92;
-  color: #191724;
+  color: @base;
+  background-color: @love;
+}
+
+#workspaces button:hover {
+  color: @rose;
+  background-color: @overlay;
 }
 
 #mode {
-  background-color: #1f1d2e;
-  color: #ebbcba;
-  border-bottom: 3px solid #c4a7e7;
+  color: @base;
+  background-color: @gold;
+  padding: 0 10px;
+  margin-left: 6px;
 }
 
-label:focus {
-  background-color: #26233a;
+#clock {
+  background-color: @love;
+  color: @surface;
+  padding: 0 16px;
 }
 
-#pulseaudio {
-  background-color: #1f1d2e;
-  color: #9ccfd8;
-  padding-right: 6px;
+#cpu {
+  color: @gold;
+  padding: 0 8px 0 14px;
 }
 
-#pulseaudio.muted {
-  background-color: #eb6f92;
-  color: #191724;
-  padding-right: 6px;
+#memory {
+  color: @rose;
+  padding: 0 14px 0 8px;
+  margin-right: 6px;
 }
 
-#tray {
-  background-color: #1f1d2e;
-}
-
-#tray > .passive {
-  -gtk-icon-effect: dim;
-}
-
-#tray > .needs-attention {
-  -gtk-icon-effect: highlight;
-  background-color: #eb6f92;
-}
-
-#custom-notification {
-    color: #c4a7e7;
-    padding: 0 10px;
-}
-
-#custom-notification.dnd {
-    color: #eb6f92;
-}
-
-#custom-media-prev,
-#custom-media-next {
-    color: #c4a7e7;
-    padding: 0 6px;
+#custom-media-prev {
+  color: @iris;
+  padding: 0 6px 0 14px;
 }
 
 #custom-media {
-    color: #e0def4;
-    padding: 0 10px;
-    margin: 0 4px;
+  background-color: @iris;
+  color: @surface;
+  padding: 0 8px;
 }
 
-#custom-media:hover,
-#custom-media-prev:hover,
-#custom-media-next:hover {
-    color: #ebbcba;
+#custom-media.paused { color: @surface; }
+
+#custom-media-next {
+  background-color: @iris;
+  color: @surface;
+  padding: 0 14px 0 6px;
+  margin-right: 6px;
 }
+
+#custom-media-prev:hover,
+#custom-media-next:hover,
+#custom-media:hover { color: @rose; }
+
+#custom-notification {
+  color: @iris;
+  padding: 0 10px 0 14px;
+}
+
+#custom-notification.dnd,
+#custom-notification.dnd-none,
+#custom-notification.dnd-notification { color: @love; }
+
+#tray { padding: 0 8px; }
+
+#tray > .passive { -gtk-icon-effect: dim; }
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+  background-color: @love;
+}
+
+#custom-notification {
+  color: @iris;
+  padding: 0 10px 0 14px;
+}
+
+#custom-notification.dnd,
+#custom-notification.dnd-none,
+#custom-notification.dnd-notification { color: @love; }
+
+#tray { padding: 0 8px; }
+
+#tray > .passive { -gtk-icon-effect: dim; }
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+  background-color: @love;
+}
+
+#pulseaudio {
+  color: @foam;
+  padding: 0 14px 0 8px;
+  margin-right: 0;
+}
+
+#pulseaudio:hover { color: @iris; }
+
+#pulseaudio.muted {
+  color: @base;
+  background-color: @love;
+}
+
+label:focus { background-color: @overlay; }
+#pulseaudio {
+  color: @foam;
+  padding: 0 14px 0 8px;
+  margin-right: 0;
+}
+
+#pulseaudio:hover { color: @iris; }
+
+#pulseaudio.muted {
+  color: @base;
+  background-color: @love;
+}
+
+label:focus { background-color: @overlay; }

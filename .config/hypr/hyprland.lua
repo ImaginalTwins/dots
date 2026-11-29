@@ -3,6 +3,7 @@ local menu = "wofi --show drun"
 
 local mainMod = "SUPER"
 
+hl.env("XCURSOR_THEME", "RoséPine")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
@@ -21,8 +22,8 @@ hl.monitor({
 
 hl.config({
     general = {
-        gaps_in = 5,
-        gaps_out = 10,
+        gaps_in = 0,
+        gaps_out = 0,
         
 	col = {
             active_border   = { colors = {"rgba(eb6f92ff)", "rgba(00ff99ee)"}, angle = 45 },
@@ -37,7 +38,7 @@ hl.config({
 
 
     decoration = {
-        rounding = 5,
+        rounding = 0,
 
         active_opacity = 1.0,
         inactive_opacity = 1.0,
@@ -58,7 +59,7 @@ hl.config({
     },
 
     animations = {
-        enabled = true,
+        enabled = false,
     },
 
     dwindle = {
@@ -70,7 +71,7 @@ hl.config({
     },
 
     misc = {
-        disable_hyprland_logo = false,
+        disable_hyprland_logo = true,
     },
 
     input = {
@@ -97,6 +98,8 @@ hl.device({
 hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --all")
     hl.exec_cmd("/usr/libexec/hyprpolkitagent")
+    hl.exec_cmd("pipewire")
+    hl.exec_cmd("pulseaudio --start")
     hl.exec_cmd("waybar")
     hl.exec_cmd("mako")
 
@@ -126,15 +129,14 @@ hl.window_rule({
 })
 
 hl.bind(
-    mainMod.. " + SHIFT + Print",
-    hl.dsp.exec_cmd("hyprshot -m region")
+    mainMod .. " + SHIFT + Print",
+    hl.dsp.exec_cmd("hyprshot -m region -o ~/Images/Screenshot")
 )
 
 hl.bind(
     mainMod .. " + Print",
-    hl.dsp.exec_cmd("hyprshot -m output")
+    hl.dsp.exec_cmd("hyprshot -m output -o ~/Images/Screenshot")
 )
-
 
 hl.bind(
     mainMod .. " + RETURN",
@@ -152,7 +154,7 @@ hl.bind(
 )
 
 hl.bind(
-    mainMod .. " + Q",
+    mainMod .. " + SHIFT + Q",
     hl.dsp.exit()
 )
 

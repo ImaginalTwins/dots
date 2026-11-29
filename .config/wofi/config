@@ -1,6 +1,5 @@
 show=drun,run
 allow_images=true
-gtk_dark=true
 term=alacritty
 
 width=600
@@ -10,7 +9,7 @@ lines=8
 columns=1
 
 prompt=Search
-matching=fuzzy
-insensitive=true
+
+insensitive=false
 hide_scroll=true
 no_actions=true
