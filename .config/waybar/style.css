@@ -12,7 +12,7 @@
 @define-color iris     #c4a7e7;
 
 * {
-  font-family: "Iosevka Nerd Font", "Iosevka NF", monospace;
+  font-family: "Iosevka Nerd Font";
   font-size: 15px;
   font-weight: 600;
   border: none;
@@ -34,7 +34,7 @@ tooltip {
 }
 tooltip label { color: @text; }
 
-#workspaces,
+#tags,
 #mode,
 #clock,
 #cpu,
@@ -49,12 +49,12 @@ tooltip label { color: @text; }
   margin: 0;
 }
 
-#workspaces {
+#tags {
   margin: 0;
   padding: 0 4px 0 0;
 }
 
-#workspaces button {
+#tags button {
   padding: 0 8px;
   margin: 0;
   border-radius: 0;
@@ -63,18 +63,18 @@ tooltip label { color: @text; }
   transition: none;
 }
 
-#workspaces button.focused,
-#workspaces button.active {
+#tags button.focused,
+#tags button.active {
   color: @iris;
   background-color: @overlay;
 }
 
-#workspaces button.urgent {
+#tags button.urgent {
   color: @base;
   background-color: @love;
 }
 
-#workspaces button:hover {
+#tags button:hover {
   color: @rose;
   background-color: @overlay;
 }

@@ -1,0 +1,79 @@
+#!/bin/sh
+
+export LIBVA_DRIVER_NAME=nvidia
+export XDG_SESSION_TYPE=wayland
+export XDG_CURRENT_DESKTOP=river
+export GBM_BACKEND=nvidia-drm
+export __GLX_VENDOR_LIBRARY_NAME=nvidia
+export WLR_NO_HARDWARE_CURSORS=1
+
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XCURSOR_THEME XCURSOR_SIZE
+systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE
+
+riverctl keyboard-layout latam
+riverctl set-repeat 50 300
+riverctl focus-follows-cursor disabled
+
+riverctl background-color 0x191724
+riverctl border-color-focused 0xeb6f92
+riverctl border-color-unfocused 0x403d52
+
+riverctl rule-add ssd
+
+riverctl default-layout wideriver
+
+wideriver \
+    --layout left \
+    --layout-alt monocle \
+    --stack dwindle \
+    --count-master 1 \
+    --ratio-master 0.50 \
+    --no-smart-gaps \
+    --inner-gaps 0 \
+    --outer-gaps 0 \
+    --border-width 2 \
+    --border-width-monocle 0 \
+    --border-color-focused 0xeb6f92 \
+    --border-color-unfocused 0x403d52 \
+    > "/tmp/wideriver.${USER}.log" 2>&1 &
+
+riverctl map normal Super Return spawn alacritty
+riverctl map normal Super D spawn "tofi-drun"
+
+riverctl map normal Super W close
+riverctl map normal Super+Shift Q exit
+
+riverctl map normal Super S toggle-float
+riverctl map normal Super F toggle-fullscreen
+
+riverctl map normal Super J send-layout-cmd wideriver "--layout-toggle"
+
+riverctl map normal Super Left focus-view previous
+riverctl map normal Super Up focus-view previous
+riverctl map normal Super Right focus-view next
+riverctl map normal Super Down focus-view next
+
+for i in $(seq 1 9); do
+    tags=$((1 << (i - 1)))
+
+    riverctl map normal Super "$i" set-focused-tags "$tags"
+    riverctl map normal Super+Shift "$i" set-view-tags "$tags"
+done
+
+riverctl map normal Super 0 set-focused-tags 512
+riverctl map normal Super+Shift 0 set-view-tags 512
+
+riverctl map normal Super I toggle-focused-tags 1024
+riverctl map normal Super+Shift S set-view-tags 1024
+
+riverctl map-pointer normal Super BTN_LEFT move-view
+riverctl map-pointer normal Super BTN_RIGHT resize-view
+riverctl map-pointer normal Super BTN_MIDDLE toggle-float
+
+systemctl --user start pipewire pipewire-pulse wireplumber 2>/dev/null
+
+/usr/bin/lxsession &
+
+waybar &
+mako &
+swaybg -o '*' -i "$HOME/Images/1.png" -m fill &

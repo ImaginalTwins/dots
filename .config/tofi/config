@@ -1,0 +1,40 @@
+font = "Iosevka Nerd Font"
+font-size = 14
+
+width = 42%
+height = 45%
+anchor = center
+
+padding-top = 18
+padding-bottom = 18
+padding-left = 18
+padding-right = 18
+
+prompt-text = ""
+placeholder-text = "Search Apps...."
+prompt-padding = 12
+
+num-results = 8
+result-spacing = 8
+fuzzy-match = true
+
+background-color = "#191724"
+text-color = "#e0def4"
+prompt-color = "#c4a7e7"
+input-color = "#e0def4"
+placeholder-color = "#6e6a86"
+
+border-width = 2
+border-color = "#c4a7e7"
+outline-width = 0
+corner-radius = 0
+
+selection-color = "#191724"
+selection-background = "#c4a7e7"
+selection-background-padding = 4
+selection-background-corner-radius = 0
+
+default-result-color = "#908caa"
+
+drun-launch = true
+
