@@ -1,12 +1,9 @@
-
 #!/bin/sh
 
 dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE
 
-if command -v hyprpolkitagent >/dev/null 2>&1; then
-    hyprpolkitagent &
-elif command -v lxqt-policykit-agent >/dev/null 2>&1; then
-    lxqt-policykit-agent &
+if [ -x /usr/lib/soteria-polkit/soteria ]; then
+    /usr/lib/soteria-polkit/soteria &
 fi
 
 if command -v pipewire >/dev/null 2>&1; then
@@ -30,4 +27,3 @@ if command -v swaybg >/dev/null 2>&1 && [ -f "$HOME/Images/1.png" ]; then
 fi
 
 wait
-

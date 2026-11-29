@@ -11,6 +11,32 @@ if ! command -v pacman >/dev/null 2>&1; then
     exit 1
 fi
 
+install_paru() {
+    if command -v paru >/dev/null 2>&1; then
+        echo "Paru ya está instalado."
+        return
+    fi
+
+    echo "Instalando dependencias de Paru..."
+
+    sudo pacman -S --needed --noconfirm base-devel git
+
+    local paru_build="$HOME/.cache/paru-build"
+
+    mkdir -p "$(dirname "$paru_build")"
+
+    if [ -d "$paru_build/.git" ]; then
+        git -C "$paru_build" pull --ff-only
+    else
+        git clone https://aur.archlinux.org/paru.git "$paru_build"
+    fi
+
+    cd "$paru_build"
+    makepkg -si --noconfirm
+}
+
+install_paru
+
 echo "Instalando dependencias..."
 
 sudo pacman -S --needed --noconfirm \
@@ -21,12 +47,16 @@ sudo pacman -S --needed --noconfirm \
     pkgconf \
     wayland \
     wayland-protocols \
+    wlroots \
+    libinput \
+    libxkbcommon \
+    pixman \
     gtk3 \
+    gtk4 \
     glib2 \
     pango \
     cairo \
     gdk-pixbuf2 \
-    libxkbcommon \
     systemd-libs \
     scdoc \
     rust \
@@ -34,8 +64,11 @@ sudo pacman -S --needed --noconfirm \
     freetype2 \
     fontconfig \
     libxcb \
+    python \
+    thunar \
     waybar \
-    python
+    file-roller \
+    polkit
 
 mkdir -p "$BUILD"
 
@@ -71,6 +104,8 @@ build_meson() {
     sudo ninja -C "$dir/build" install
 }
 
+echo "Compilando aplicaciones..."
+
 build_meson \
     "wofi" \
     "https://github.com/SimplyCEO/wofi.git"
@@ -104,12 +139,18 @@ if command -v tic >/dev/null 2>&1; then
     sudo tic -xe alacritty,alacritty-direct extra/alacritty.info
 fi
 
-echo "Instalación completada."
+echo "Instalando Soteria..."
 
-for app in wofi swaybg slurp mako makoctl alacritty; do
+paru -S --needed --noconfirm soteria-git
+
+echo "Verificando instalaciones..."
+
+for app in wofi swaybg slurp mako makoctl alacritty thunar waybar file-roller soteria; do
     if command -v "$app" >/dev/null 2>&1; then
         printf '%s: instalado\n' "$app"
     else
         printf '%s: no encontrado\n' "$app"
     fi
 done
+
+echo "Entorno dwl preparado correctamente."
