@@ -1,0 +1,29 @@
+[global]
+    font = GoogleSansCode Nerd Font 11
+    width = 320
+    origin = top-right
+    offset = 10x35
+    frame_width = 1
+    frame_color = "#c4a7e7"
+    separator_color = frame
+    gap_size = 5
+    padding = 12
+    horizontal_padding = 12
+    corner_radius = 0
+
+[urgency_low]
+    background = "#191724"
+    foreground = "#908caa"
+    frame_color = "#403d52"
+    timeout = 5
+
+[urgency_normal]
+    background = "#191724"
+    foreground = "#e0def4"
+    timeout = 8
+
+[urgency_critical]
+    background = "#191724"
+    foreground = "#e0def4"
+    frame_color = "#eb6f92"
+    timeout = 0

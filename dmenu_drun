@@ -1,0 +1,65 @@
+#!/bin/sh
+# Lanzador para dmenu: solo aplicaciones con archivo .desktop (como tofi-drun).
+# Los argumentos se pasan a dmenu.
+TERMINAL=${TERMINAL:-alacritty}
+TAB=$(printf '\t')
+
+# de mayor a menor prioridad: usuario, flatpak, sistema
+IFS=:
+dirs="${XDG_DATA_HOME:-$HOME/.local/share}:$HOME/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+set -f
+list=$(
+    for d in $dirs; do
+        set +f
+        for f in "$d"/applications/*.desktop; do
+            [ -r "$f" ] && printf '%s\n' "$f"
+        done
+        set -f
+    done
+)
+
+# salida: nombre <TAB> comando <TAB> usa_terminal
+apps=$(printf '%s\n' "$list" | awk '
+function flush() {
+    if (id != "" && !(id in seen)) {
+        seen[id] = 1
+        if (type == "Application" && !hide && name != "" && cmd != "" && !(name in used)) {
+            used[name] = 1
+            gsub(/%%/, "\001", cmd)
+            gsub(/%[a-zA-Z]/, "", cmd)
+            gsub(/\001/, "%", cmd)
+            print name "\t" cmd "\t" term
+        }
+    }
+}
+{
+    file = $0
+    id = file; sub(/.*\//, "", id)
+    name = cmd = type = ""; hide = 0; term = "false"; main = 0
+    while ((getline line < file) > 0) {
+        if (line ~ /^\[/) { main = (line ~ /^\[Desktop Entry\]/); continue }
+        if (!main || !(i = index(line, "="))) continue
+        k = substr(line, 1, i - 1); v = substr(line, i + 1)
+        sub(/[ \t]+$/, "", k); sub(/^[ \t]+/, "", v)
+        if (k == "Name") name = v
+        else if (k == "Exec") cmd = v
+        else if (k == "Type") type = v
+        else if (k == "Terminal") term = v
+        else if ((k == "NoDisplay" || k == "Hidden") && v == "true") hide = 1
+        else if (k == "OnlyShowIn") hide = 1
+    }
+    close(file)
+    flush()
+}')
+unset IFS
+set +f
+
+choice=$(printf '%s\n' "$apps" | cut -f1 | grep . | sort -f | dmenu "$@") || exit 0
+line=$(printf '%s\n' "$apps" | N="$choice" awk -F '\t' '$1 == ENVIRON["N"] { print; exit }')
+[ -n "$line" ] || exit 0
+
+cmd=$(printf '%s\n' "$line" | cut -d "$TAB" -f2)
+if [ "$(printf '%s\n' "$line" | cut -d "$TAB" -f3)" = true ]; then
+    exec "$TERMINAL" -e sh -c "$cmd"
+fi
+exec sh -c "$cmd"

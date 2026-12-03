@@ -1,0 +1,68 @@
+#!/bin/sh
+# Barra de estado para dwm: DND | CPU | GPU | volumen/mic | fecha y hora
+HWMON=${HWMON:-/sys/class/hwmon}
+export TZ=America/Argentina/Buenos_Aires
+
+# imprime la temperatura (C) del primer sensor cuyo nombre coincida
+hwmon_temp() {
+    for h in "$HWMON"/hwmon*; do
+        [ -r "$h/name" ] || continue
+        read -r name < "$h/name"
+        case "|$1|" in *"|$name|"*) ;; *) continue ;; esac
+        for f in "$h"/temp1_input "$h"/temp*_input; do
+            [ -r "$f" ] && read -r t < "$f" 2>/dev/null && { echo $((t / 1000)); return 0; }
+        done
+    done
+    return 1
+}
+
+cpu() {
+    t=$(hwmon_temp 'k10temp|zenpower|coretemp|cpu_thermal') && echo "$t°C" || echo "N/A"
+}
+
+gpu() {
+    # NVIDIA propietario no expone hwmon: se usa nvidia-smi si existe
+    if command -v nvidia-smi >/dev/null 2>&1; then
+        t=$(nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null | head -n1)
+        case $t in ''|*[!0-9]*) ;; *) echo "$t°C"; return ;; esac
+    fi
+    t=$(hwmon_temp 'amdgpu|nouveau|i915|xe') && echo "$t°C" || echo "N/A"
+}
+
+volume() {
+    v=$(LC_ALL=C pactl get-sink-volume @DEFAULT_SINK@ 2>/dev/null | grep -o '[0-9]*%' | head -n1)
+    [ -n "$v" ] || { echo " N/A"; return; }
+    case $(LC_ALL=C pactl get-sink-mute @DEFAULT_SINK@ 2>/dev/null) in
+        *yes) out="" ;;
+        *)    out="$v  " ;;
+    esac
+    case $(LC_ALL=C pactl get-source-mute @DEFAULT_SOURCE@ 2>/dev/null) in
+        *yes) out="$out " ;;
+        *no)  m=$(LC_ALL=C pactl get-source-volume @DEFAULT_SOURCE@ 2>/dev/null | grep -o '[0-9]*%' | head -n1)
+              out="$out $m " ;;
+    esac
+    echo "$out"
+}
+
+clock() {
+    # dia abreviado en castellano sin depender de locales
+    set -- $(date '+%u %d/%m %I:%M %p')
+    case $1 in
+        1) d=Lun ;; 2) d=Mar ;; 3) d=Mié ;; 4) d=Jue ;;
+        5) d=Vie ;; 6) d=Sáb ;; 7) d=Dom ;;
+    esac
+    echo "$d $2  $3 $4"
+}
+
+status() {
+    dnd=""
+    [ "$(dunstctl is-paused 2>/dev/null)" = true ] && dnd="  | "
+    echo " $dnd CPU $(cpu) | 󰢮 GPU $(gpu) | $(volume) |  $(clock) "
+}
+
+[ "$1" = "--once" ] && { status; exit; }
+
+while :; do
+    xsetroot -name "$(status)" || exit
+    sleep 2
+done
