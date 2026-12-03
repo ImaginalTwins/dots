@@ -1,9 +1,12 @@
-/* dwm 6.8 - migrado desde river + wideriver (Rose Pine). Sin parches. */
 
-/* apariencia */
 static const unsigned int borderpx  = 1;
 static const unsigned int gappx     = 5;        /* gaps internos y externos (usado por dwindle) */
 static const unsigned int snap      = 32;
+/* systray (requiere el parche dwm-systray-6.8.diff) */
+static const unsigned int systraypinning = 0;
+static const unsigned int systrayspacing = 2;
+static const int systraypinningfailfirst = 1;
+static const int showsystray        = 1;
 static const int showbar            = 1;
 static const int topbar             = 1;
 static const char *fonts[]          = { "GoogleSansCode Nerd Font:pixelsize=14" };
