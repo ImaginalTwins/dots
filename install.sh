@@ -62,6 +62,10 @@ fc-cache -f
 build() { # nombre version
     [ -d "$SRC/$1" ] || git clone "https://git.suckless.org/$1" "$SRC/$1"
     git -C "$SRC/$1" checkout -q "$2"
+    for d in "$DIR/$1"/*.diff; do   # parches, si hay (no se aplican dos veces)
+        [ -f "$d" ] || continue
+        git -C "$SRC/$1" apply --reverse --check "$d" 2>/dev/null || git -C "$SRC/$1" apply "$d"
+    done
     cp -p "$DIR/$1/config.h" "$SRC/$1/config.h"
     make -C "$SRC/$1" clean all
     sudo make -C "$SRC/$1" install

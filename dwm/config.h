@@ -1,4 +1,6 @@
+/* dwm 6.8 - migrado desde river + wideriver (Rose Pine). Sin parches. */
 
+/* apariencia */
 static const unsigned int borderpx  = 1;
 static const unsigned int gappx     = 5;        /* gaps internos y externos (usado por dwindle) */
 static const unsigned int snap      = 32;
