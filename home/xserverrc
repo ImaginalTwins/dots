@@ -1,3 +1,2 @@
 #!/bin/sh
-# repeticion de teclado: delay 300 ms, 50 por segundo (intervalo 20 ms)
 exec /usr/bin/X -nolisten tcp -ardelay 300 -arinterval 20 "$@"

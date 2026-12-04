@@ -1,10 +1,7 @@
 #!/bin/sh
-# Lanzador para dmenu: solo aplicaciones con archivo .desktop (como tofi-drun).
-# Los argumentos se pasan a dmenu.
 TERMINAL=${TERMINAL:-alacritty}
 TAB=$(printf '\t')
 
-# de mayor a menor prioridad: usuario, flatpak, sistema
 IFS=:
 dirs="${XDG_DATA_HOME:-$HOME/.local/share}:$HOME/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
 set -f
@@ -18,7 +15,6 @@ list=$(
     done
 )
 
-# salida: nombre <TAB> comando <TAB> usa_terminal
 apps=$(printf '%s\n' "$list" | awk '
 function flush() {
     if (id != "" && !(id in seen)) {

@@ -1,9 +1,7 @@
 #!/bin/sh
-# Barra de estado para dwm: DND | CPU | GPU | volumen/mic | fecha y hora
 HWMON=${HWMON:-/sys/class/hwmon}
 export TZ=America/Argentina/Buenos_Aires
 
-# imprime la temperatura (C) del primer sensor cuyo nombre coincida
 hwmon_temp() {
     for h in "$HWMON"/hwmon*; do
         [ -r "$h/name" ] || continue
@@ -21,7 +19,6 @@ cpu() {
 }
 
 gpu() {
-    # NVIDIA propietario no expone hwmon: se usa nvidia-smi si existe
     if command -v nvidia-smi >/dev/null 2>&1; then
         t=$(nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null | head -n1)
         case $t in ''|*[!0-9]*) ;; *) echo "$t°C"; return ;; esac
@@ -45,7 +42,6 @@ volume() {
 }
 
 clock() {
-    # dia abreviado en castellano sin depender de locales
     set -- $(date '+%u %d/%m %I:%M %p')
     case $1 in
         1) d=Lun ;; 2) d=Mar ;; 3) d=Mié ;; 4) d=Jue ;;

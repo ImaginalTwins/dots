@@ -4,7 +4,7 @@
     origin = top-right
     offset = 10x35
     frame_width = 1
-    frame_color = "#c4a7e7"
+    frame_color = "@ACCENT@"
     separator_color = frame
     gap_size = 5
     padding = 12
@@ -12,18 +12,18 @@
     corner_radius = 0
 
 [urgency_low]
-    background = "#191724"
-    foreground = "#908caa"
-    frame_color = "#403d52"
+    background = "@BG@"
+    foreground = "@MUTED@"
+    frame_color = "@BORDER@"
     timeout = 5
 
 [urgency_normal]
-    background = "#191724"
-    foreground = "#e0def4"
+    background = "@BG@"
+    foreground = "@FG@"
     timeout = 8
 
 [urgency_critical]
-    background = "#191724"
-    foreground = "#e0def4"
-    frame_color = "#eb6f92"
+    background = "@BG@"
+    foreground = "@FG@"
+    frame_color = "@CRIT@"
     timeout = 0
