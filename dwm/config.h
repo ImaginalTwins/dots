@@ -7,7 +7,10 @@ static const int showsystray        = 1;
 static const int showbar            = 1;
 static const int topbar             = 1;
 static const char *fonts[]          = { "GoogleSansCode Nerd Font:pixelsize=14" };
-#include "theme.h"
+static const char *colors[][3]      = {
+	[SchemeNorm] = { "#a89984", "#282828", "#504945" },
+	[SchemeSel]  = { "#282828", "#d79921", "#fe8019" },
+};
 
 static const char *tags[] = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "S" };
 
@@ -82,7 +85,7 @@ togglefullscr(const Arg *arg)
 
 static char dmenumon[2] = "0";
 static const char *dmenucmd[] = { "dmenu_drun", "-m", dmenumon, "-i", "-p", "Search Apps....", NULL };
-static const char *termcmd[]  = { "alacritty", NULL };
+static const char *termcmd[]  = { "st", NULL };
 
 static const Key keys[] = {
 	{ MODKEY,               XK_Return, spawn,          {.v = termcmd } },

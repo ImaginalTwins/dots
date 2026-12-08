@@ -1,5 +1,5 @@
 #!/bin/sh
-TERMINAL=${TERMINAL:-alacritty}
+TERMINAL=${TERMINAL:-st}
 TAB=$(printf '\t')
 
 IFS=:

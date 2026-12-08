@@ -1,0 +1,21 @@
+add_newline = false
+format = "$directory$git_branch$git_status$character"
+
+[directory]
+style = "bold #d79921"
+truncation_length = 3
+truncate_to_repo = false
+truncation_symbol = "…/"
+
+[git_branch]
+symbol = ""
+format = "[$branch]($style) "
+style = "#98971a"
+
+[git_status]
+format = "[$all_status$ahead_behind]($style) "
+style = "#fb4934"
+
+[character]
+success_symbol = "[❯](#b8bb26)"
+error_symbol = "[❯](#fb4934)"

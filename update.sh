@@ -3,27 +3,22 @@ DIR=$(cd "$(dirname "$0")" && pwd)
 SRC=${SRC:-$HOME/.local/src}
 BIN=${BIN:-/usr/local/bin}
 force=0
-[ "$1" = "-f" ] && { force=1; shift; }
+[ "$1" = "-f" ] && force=1
 fail=0
 changed=0
 
-. "$DIR/tema.sh"
-anterior=$(cat "$TEMA_FILE" 2>/dev/null)
-elegir_tema "$1"
-generar_headers
-
-for p in dwm dmenu; do
-    src="$SRC/$p"
-    cur="$src/config.h"
-    ok="$src/.config.instalado"
+for p in dwm dmenu st; do
     new="$DIR/$p/config.h"
+    cur="$SRC/$p/config.h"
+    ok="$SRC/$p/.config.instalado"
 
-    if [ ! -f "$new" ] || [ ! -d "$src" ]; then
-        echo "$p: falta $new o $src (ejecuta install.sh primero)"
+    if [ ! -f "$new" ] || [ ! -d "$SRC/$p" ]; then
+        echo "$p: falta $new o $SRC/$p (ejecuta install.sh primero)"
         fail=1; continue
     fi
-    if [ $force -eq 0 ] && cat "$new" "$DIR/$p/theme.h" | cmp -s - "$ok"; then
+    if [ $force -eq 0 ] && cmp -s "$new" "$ok"; then
         echo "$p: sin cambios"
+        cmp -s "$cur" "$ok" || echo "     Aviso: $cur fue editado a mano y no se compilo; edita $new."
         continue
     fi
     if [ $force -eq 0 ] && [ -f "$cur" ] && ! cmp -s "$new" "$cur" && [ "$cur" -nt "$new" ]; then
@@ -32,19 +27,14 @@ for p in dwm dmenu; do
         fail=1; continue
     fi
 
-    for f in config.h theme.h; do
-        rm -f "$src/$f.bak"
-        [ ! -f "$src/$f" ] || cp -p "$src/$f" "$src/$f.bak"
-        cp -p "$DIR/$p/$f" "$src/$f"
-    done
-    if make -C "$src" clean all && sudo make -C "$src" install; then
-        cat "$new" "$DIR/$p/theme.h" > "$ok"
+    [ ! -f "$cur" ] || cp -p "$cur" "$cur.bak"
+    cp -p "$new" "$cur"
+    if make -C "$SRC/$p" clean all && sudo make -C "$SRC/$p" install; then
+        cp -p "$new" "$ok"
         echo "$p: actualizado"
         changed=1
     else
-        for f in config.h theme.h; do
-            [ ! -f "$src/$f.bak" ] || cp -p "$src/$f.bak" "$src/$f"
-        done
+        [ ! -f "$cur.bak" ] || cp -p "$cur.bak" "$cur"
         echo "$p: ERROR al compilar o instalar; se restauro la config anterior"
         fail=1
     fi
@@ -61,11 +51,6 @@ for f in "$DIR"/bin/*; do
         fail=1
     fi
 done
-
-if [ $fail -eq 0 ]; then
-    aplicar_tema
-    [ "$anterior" = "$TEMA" ] || changed=1
-fi
 
 [ $changed -eq 0 ] || echo "Reinicia la sesion (Super+Shift+Q y startx) para aplicar los cambios."
 exit $fail

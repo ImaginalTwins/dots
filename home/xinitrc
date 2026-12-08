@@ -5,6 +5,7 @@ setxkbmap latam
 xsetroot -cursor_name left_ptr
 xwallpaper --zoom "$HOME/Images/Image6.jpg"
 
+pulseaudio --start
 dunst &
 dwmstatus &
 
